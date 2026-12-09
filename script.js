@@ -1,5 +1,4 @@
-
-const ARQUIVO_DADOS = "dados/municipios.json";
+const ARQUIVO_DADOS = "municipios.json";
 
 let municipios = [];
 
