@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Ranking Municipal | JUCEPI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>JUCEPI</h2>
+            <p>Ranking Municipal</p>
+        </div>
+
+        <nav>
+            <a href="#inicio" class="ativo">Visão Geral</a>
+            <a href="#indicadores">Indicadores</a>
+            <a href="#ranking">Ranking Municipal</a>
+            <a href="#graficos">Análise Gráfica</a>
+        </nav>
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="topo" id="inicio">
+            <div>
+                <h1>Painel de Indicadores</h1>
+                <p>Desempenho dos municípios do Piauí</p>
+            </div>
+
+            <span class="periodo">Novembro de 2026</span>
+        </header>
+
+        <section id="indicadores">
+            <h2>Visão geral</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <p>Municípios</p>
+                    <h3 id="total-municipios">0</h3>
+                </div>
+
+                <div class="card">
+                    <p>Solicitações</p>
+                    <h3 id="total-solicitacoes">0</h3>
+                </div>
+
+                <div class="card">
+                    <p>Solicitações atendidas</p>
+                    <h3 id="total-atendidas">0</h3>
+                </div>
+
+                <div class="card">
+                    <p>Média de atendimento</p>
+                    <h3 id="media-atendimento">0%</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="ranking">
+            <h2>Ranking Municipal</h2>
+
+            <input
+                type="text"
+                id="pesquisa"
+                placeholder="Pesquisar município..."
+            >
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Município</th>
+                            <th>Documentos</th>
+                            <th>Índice</th>
+                            <th>Análise</th>
+                            <th>Total</th>
+                            <th>Solicitações</th>
+                            <th>Atendidas</th>
+                            <th>Atendimento</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-municipios">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- JANELA DE DETALHES DO MUNICÍPIO -->
+<div id="modal-municipio" class="modal">
+
+    <div class="modal-conteudo">
+
+        <div class="modal-cabecalho">
+            <div>
+                <h2 id="modal-nome">Nome do Município</h2>
+                <p>Detalhamento do desempenho municipal</p>
+            </div>
+
+            <button id="fechar-modal" class="botao-fechar">
+                &times;
+            </button>
+        </div>
+
+        <div class="detalhes-grid">
+
+            <div class="detalhe-item">
+                <span>Posição no ranking</span>
+                <strong id="detalhe-posicao">-</strong>
+            </div>
+
+            <div class="detalhe-item">
+                <span>Documentos habilitados</span>
+                <strong id="detalhe-documentos">-</strong>
+            </div>
+
+            <div class="detalhe-item">
+                <span>Índice de atendimento</span>
+                <strong id="detalhe-indice">-</strong>
+            </div>
+
+            <div class="detalhe-item">
+                <span>Tempo de análise</span>
+                <strong id="detalhe-tempo">-</strong>
+            </div>
+
+            <div class="detalhe-item">
+                <span>Total</span>
+                <strong id="detalhe-total">-</strong>
+            </div>
+
+            <div class="detalhe-item">
+                <span>Quantidade de solicitações</span>
+                <strong id="detalhe-solicitacoes">-</strong>
+            </div>
+
+            <div class="detalhe-item">
+                <span>Solicitações atendidas</span>
+                <strong id="detalhe-atendidas">-</strong>
+            </div>
+
+            <div class="detalhe-item destaque">
+                <span>Percentual de atendimento</span>
+                <strong id="detalhe-percentual">-</strong>
+            </div>
+
+        </div>
+
+        <div class="modal-rodape">
+            <button id="botao-voltar" class="botao-voltar">
+                Fechar detalhes
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+        <section id="graficos">
+    <h2>Análise gráfica</h2>
+
+    <div class="area-graficos">
+
+        <div class="grafico-card">
+            <h3>Top 10 municípios</h3>
+            <canvas id="grafico-top-10"></canvas>
+        </div>
+
+        <div class="grafico-card">
+            <h3>Solicitações atendidas x pendentes</h3>
+            <canvas id="grafico-solicitacoes"></canvas>
+        </div>
+
+        <div class="grafico-card">
+            <h3>Índice de atendimento</h3>
+            <canvas id="grafico-atendimento"></canvas>
+        </div>
+
+    </div>
+</section>
+        <footer>
+            <p>JUCEPI - Painel de Acompanhamento Municipal</p>
+            <p>Base de dados: Novembro de 2026</p>
+        </footer>
+
+    </main>
+
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
